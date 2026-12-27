@@ -1,0 +1,39 @@
+name: SMC Sniper Paper Bot
+
+on:
+  schedule:
+    # Mon-Fri IST 10:25, 11:25, 12:25, 13:25, 14:25, 15:25
+    - cron: '55 4-9 * * 1-5'
+    # Mon-Fri IST 15:40 (EOD check)
+    - cron: '10 10 * * 1-5'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  run-smc-bot:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repo
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install Dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run SMC Sniper Bot
+        run: python smc_bot.py
+
+      - name: Commit & Push Report
+        run: |
+          git config user.name "SMC Sniper Bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add REPORT.md smc_state.json
+          git diff --staged --quiet || git commit -m "Auto update SMC report"
+          git pull --rebase
+          git push
