@@ -1,6 +1,6 @@
 # Pure SMC Sniper Paper Bot (`1D -> 1H`)
-**Last Updated:** 2027-01-01 06:46 PM IST | **Mode:** OFF-HOURS (Monitoring)
-**Rules:** Nifty 500 | Only `CHOCH_DB` | `1H Bullish Engulfing` | `SL 3%-5%` | `Min 1:3 RR` | `Scanned: 499 stocks`
+**Last Updated:** 2027-01-01 11:39 PM IST | **Mode:** OFF-HOURS (Monitoring)
+**Rules:** Nifty 500 | Only `CHOCH_DB` | `1H Bullish Engulfing` | `SL 3%-5%` | `Min 1:3 RR` | `Scanned: 498 stocks`
 
 ## Portfolio Summary
 | Metric | Value |
